@@ -2,7 +2,7 @@ package com.pedrorok.hypertube.config;
 
 import com.pedrorok.hypertube.core.travel.TravelConstants;
 import com.pedrorok.hypertube.utils.TubeUtils;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -128,7 +128,7 @@ public class ServerConfig {
         for (String entityId : entityIds) {
             try {
                 ResourceLocation location = ResourceLocation.tryParse(entityId);
-                EntityType<?> entityType = BuiltInRegistries.ENTITY_TYPE.get(location);
+                EntityType<?> entityType = Registry.ENTITY_TYPE.getOptional(location).orElse(null);
 
                 if (entityType != null) {
                     targetSet.add(entityType);

@@ -39,7 +39,7 @@ public class TubeScannerAttachment implements ITubeAttachment {
     @Override
     public ITubeActionPoint getActionPoint(Direction attachedDirection) {
         return ((entity, mover, pos) -> {
-            var level = entity.level();
+            var level = entity.level;
 
             if (level.isClientSide) return;
 

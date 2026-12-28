@@ -87,10 +87,10 @@ public class ClientEvents {
     @SubscribeEvent
     public static void afterRenderOverlayLayer(RenderGuiOverlayEvent.Post event) {
         if (event.getOverlay() == VanillaGuiOverlay.CROSSHAIR.type()) {
-            ClientTravelPathRender.renderOverlay(event.getGuiGraphics(), AnimationTickHolder.getPartialTicks());
+            ClientTravelPathRender.renderOverlay(event.getPoseStack(), AnimationTickHolder.getPartialTicks());
         }
         if (event.getOverlay() == VanillaGuiOverlay.HOTBAR.type()) {
-            TubeEscapeHandler.onRenderGuiOverlay(event.getGuiGraphics(), event.getPartialTick());
+            TubeEscapeHandler.onRenderGuiOverlay(event.getPoseStack(), event.getPartialTick());
         }
     }
 

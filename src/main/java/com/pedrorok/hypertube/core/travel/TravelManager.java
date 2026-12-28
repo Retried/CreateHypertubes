@@ -37,7 +37,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.network.PacketDistributor;
 
-import java.util.Collections;
 import java.util.UUID;
 
 import static com.pedrorok.hypertube.core.travel.TravelConstants.*;
@@ -79,7 +78,7 @@ public class TravelManager {
             speed += entityPersistentData.getFloat(LAST_TRAVEL_SPEED);
         }
 
-        TravelPathData travelPathData = new TravelPathData(facingDirection, entity.level(), pos);
+        TravelPathData travelPathData = new TravelPathData(facingDirection, entity.level, pos);
 
         if (travelPathData.getTravelPoints().size() < 3) {
             if (!isPlayer) return false;
@@ -106,7 +105,7 @@ public class TravelManager {
                 travelPathData.getJunctionDirection());
         NetworkHandler.INSTANCE.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity),
                 movePathPacket);
-        Vec3 center = pos.getCenter();
+        Vec3 center = Vec3.atCenterOf(pos);
         Mods.SABLE.executeIfInstalled(() -> () -> SableCompat.stickToSubLevel(entity, center));
 
         syncPersistentData(entity);
@@ -117,11 +116,11 @@ public class TravelManager {
 
     public static void entityTick(LivingEntity entity) {
         handleCommon(entity);
-        if (entity.level().isClientSide && entity instanceof Player player) {
+        if (entity.level.isClientSide && entity instanceof Player player) {
             clientTick(player);
             return;
         }
-        if (entity.level().isClientSide) return;
+        if (entity.level.isClientSide) return;
         handleServer(entity);
     }
 
@@ -149,7 +148,7 @@ public class TravelManager {
     private static void finishTravel(EndTravelData data) {
         final boolean forced = data.isForced();
         final LivingEntity entity = data.entity();
-        final Level level = entity.level();
+        final Level level = entity.level;
         if (level.isClientSide) return;
         TravelPathMover pathMover = travelDataMap.get(entity.getUUID());
         travelDataMap.remove(entity.getUUID());
@@ -169,7 +168,7 @@ public class TravelManager {
         if (data.isJunctionEnd() && !data.isForced()) {
             BlockEntity blockState = level.getBlockEntity(pathMover.getLastPos());
             if (!tryStartTravel(entity, blockState, data.direction(), pathMover.getTravelSpeed())) return;
-            TubeSoundManager.playTubeSuctionSound(entity, pathMover.getLastPos().getCenter(), 0.5f, 1.2f);
+            TubeSoundManager.playTubeSuctionSound(entity, Vec3.atCenterOf(pathMover.getLastPos()), 0.5f, 1.2f);
             return;
         }
 
@@ -195,9 +194,12 @@ public class TravelManager {
 
         Mods.SABLE.executeIfInstalled(() -> () -> SableCompat.stickToSubLevel(entity, null));
 
-        if (level instanceof ServerLevel) {
-            entity.teleportTo((ServerLevel) level, exitPos.x, exitPos.y, exitPos.z, Collections.emptySet(), entity.getYRot(), entity.getXRot());
+        if (entity instanceof ServerPlayer player) {
+            player.teleportTo((ServerLevel) level, exitPos.x, exitPos.y, exitPos.z, entity.getYRot(), entity.getXRot());
+        } else {
+            entity.moveTo(exitPos.x, exitPos.y, exitPos.z, entity.getYRot(), entity.getXRot());
         }
+        entity.setYHeadRot(entity.getYRot());
         entity.setDeltaMovement(lastDir.scale(Math.max(finalSpeed, TravelConstants.MIN_EXIT_SPEED)));
         entity.hurtMarked = true;
 

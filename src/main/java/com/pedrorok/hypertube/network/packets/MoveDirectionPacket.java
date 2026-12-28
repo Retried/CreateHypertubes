@@ -29,7 +29,7 @@ public record MoveDirectionPacket(MoveDirection direction) implements Packet<Mov
         ServerPlayer sender = ctx.get().getSender();
         ctx.get().enqueueWork(() -> {
             if (sender == null) return;
-            TravelManager.changeDirection(direction, sender.getUUID(), sender.level());
+            TravelManager.changeDirection(direction, sender.getUUID(), sender.level);
         });
         ctx.get().setPacketHandled(true);
     }

@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_brass_sheet": {
+    "has_precision_mechanism": {
       "conditions": {
         "items": [
           {
             "items": [
-              "create:brass_sheet"
+              "create:precision_mechanism"
             ]
           }
         ]
@@ -15,21 +15,20 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_hypertube:hypertube"
+        "recipe": "create_hypertube:hyper_accelerator_small_cogwheel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
-      "has_brass_sheet",
+      "has_precision_mechanism",
       "has_the_recipe"
     ]
   ],
   "rewards": {
     "recipes": [
-      "create_hypertube:hypertube"
+      "create_hypertube:hyper_accelerator_small_cogwheel"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

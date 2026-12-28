@@ -2,6 +2,7 @@ package com.pedrorok.hypertube.registry;
 
 import com.pedrorok.hypertube.HypertubeMod;
 import com.pedrorok.hypertube.items.TubeAttachmentItem;
+import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.world.item.Item;
@@ -26,7 +27,7 @@ public class ModItems {
             .model((ctx, prov) -> {})
             .register();
 
-    public static final ItemEntry<Item> TUBE_SCANNER_UNFINISHED = REGISTRATE.item("tube_scanner_unfinished", Item::new)
+    public static final ItemEntry<SequencedAssemblyItem> TUBE_SCANNER_UNFINISHED = REGISTRATE.item("tube_scanner_unfinished", SequencedAssemblyItem::new)
             .model((ctx, prov) -> {})
             .register();
 

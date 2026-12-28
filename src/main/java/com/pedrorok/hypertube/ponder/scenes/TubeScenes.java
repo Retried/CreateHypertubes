@@ -59,12 +59,12 @@ public class TubeScenes {
                 .showText(70)
                 .text("To create a Hypertube connection, Just Right Click the tube while holding another tube.")
                 .attachKeyFrame()
-                .pointAt(block1.getCenter().add(0, -0.6, 0.3))
+                .pointAt(Vec3.atCenterOf(block1).add(0, -0.6, 0.3))
                 .placeNearTarget();
         scene.idle(20);
         scene.overlay
                 .showControls(
-                        new InputWindowElement(block1.getCenter().add(0, 0, 0.3), Pointing.LEFT)
+                        new InputWindowElement(Vec3.atCenterOf(block1).add(0, 0, 0.3), Pointing.LEFT)
                                 .rightClick()
                                 .withItem(tubeItem)
                         , 40);
@@ -73,7 +73,7 @@ public class TubeScenes {
 
         scene.overlay
                 .showControls(
-                        new InputWindowElement(block2.getCenter().add(0, 0, 0), Pointing.DOWN)
+                        new InputWindowElement(Vec3.atCenterOf(block2).add(0, 0, 0), Pointing.DOWN)
                                 .rightClick()
                                 .withItem(tubeItem)
                         , 50);
@@ -82,7 +82,7 @@ public class TubeScenes {
                 .showText(40)
                 .text("Than place the second tube and the connection will be created.")
                 .attachKeyFrame()
-                .pointAt(block2.getCenter().add(0, -0.5, 0.3))
+                .pointAt(Vec3.atCenterOf(block2).add(0, -0.5, 0.3))
                 .placeNearTarget();
         scene.idle(5);
 
@@ -132,14 +132,14 @@ public class TubeScenes {
 
         scene.overlay
                 .showControls(
-                        new InputWindowElement(blockL2.getCenter().add(0, 0, 0.3), Pointing.LEFT)
+                        new InputWindowElement(Vec3.atCenterOf(blockL2).add(0, 0, 0.3), Pointing.LEFT)
                                 .rightClick()
                                 .withItem(ModBlocks.HYPERTUBE.asStack())
                         , 15);
         scene.idle(25);
         scene.overlay
                 .showControls(
-                        new InputWindowElement(blockR1.getCenter().add(0, 0, -0.3), Pointing.RIGHT)
+                        new InputWindowElement(Vec3.atCenterOf(blockR1).add(0, 0, -0.3), Pointing.RIGHT)
                                 .rightClick()
                                 .withItem(ModBlocks.HYPERTUBE.asStack())
                         , 15);
@@ -156,7 +156,7 @@ public class TubeScenes {
         scene.addKeyframe();
         scene.overlay
                 .showControls(
-                        new InputWindowElement(blockR1.getCenter().add(0, 0.5, 0), Pointing.DOWN)
+                        new InputWindowElement(Vec3.atCenterOf(blockR1).add(0, 0.5, 0), Pointing.DOWN)
                                 .rightClick()
                                 .withItem(AllItems.WRENCH.asStack())
                         , 15);
@@ -171,7 +171,7 @@ public class TubeScenes {
                 .independent();
         scene.overlay
                 .showControls(
-                        new InputWindowElement(blockL1.getCenter().add(0, 0, 0.3), Pointing.LEFT)
+                        new InputWindowElement(Vec3.atCenterOf(blockL1).add(0, 0, 0.3), Pointing.LEFT)
                                 .rightClick()
                                 .withItem(AllItems.WRENCH.asStack())
                         , 15);

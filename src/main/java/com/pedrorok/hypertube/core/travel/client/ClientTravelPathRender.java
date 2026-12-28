@@ -16,7 +16,6 @@ import com.pedrorok.hypertube.utils.RenderUtils;
 import com.pedrorok.hypertube.utils.TubePulseRenderer;
 import com.simibubi.create.foundation.utility.AngleHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -43,7 +42,7 @@ public class ClientTravelPathRender {
         lastValidMoveDir = MoveDirection.RIGHT;
         lastValidDirection = null;
         if (!endJunction) return;
-        Level level = Minecraft.getInstance().player.level();
+        Level level = Minecraft.getInstance().player.level;
         tryCacheDirectionTuple(level, data, MoveDirection.RIGHT);
         NetworkHandler.INSTANCE.sendToServer(new MoveDirectionPacket(lastValidMoveDir));
         isTraveling = true;
@@ -70,7 +69,7 @@ public class ClientTravelPathRender {
         if (player == null) return;
 
 
-        Tuple<Direction, MoveDirection> directionTuple = JunctionDirectionUtils.resolveValidDirectionTuple(direction, data.getLastBlockPos(), player.level(), data.getJunctionDirection());
+        Tuple<Direction, MoveDirection> directionTuple = JunctionDirectionUtils.resolveValidDirectionTuple(direction, data.getLastBlockPos(), player.level, data.getJunctionDirection());
         if (directionTuple != null) {
             direction = directionTuple.getB();
         }
@@ -86,7 +85,7 @@ public class ClientTravelPathRender {
 
         if (player.tickCount % 10 != 0)
             return;
-        if (!(player.level().getBlockEntity(data.getLastBlockPos()) instanceof HyperJunctionBlockEntity junctionBlock))
+        if (!(player.level.getBlockEntity(data.getLastBlockPos()) instanceof HyperJunctionBlockEntity junctionBlock))
             return;
 
         Direction renderDir = lastValidDirection;
@@ -104,7 +103,7 @@ public class ClientTravelPathRender {
         TubePulseRenderer.start(pos, connection, inverted, 8, 0.08f, 0.6f, canChangeDirection ? ModColors.GREEN : ModColors.ORANGE, 5, false);
     }
 
-    public static void renderOverlay(GuiGraphics guiGraphics, float partialTick) {
+    public static void renderOverlay(PoseStack poseStack, float partialTick) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.gameMode == null) return;
         if (mc.options.hideGui || mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
@@ -122,9 +121,8 @@ public class ClientTravelPathRender {
         if (!player.getPersistentData().getBoolean(TravelConstants.TRAVEL_TAG)) return;
         if (lastValidDirection == null) return;
 
-        PoseStack poseStack = guiGraphics.pose();
         poseStack.pushPose();
-        poseStack.translate((double) guiGraphics.guiWidth() / 2 - 91, guiGraphics.guiHeight() / 1.5, 0);
+        poseStack.translate((double) mc.getWindow().getGuiScaledWidth() / 2 - 91, mc.getWindow().getGuiScaledHeight() / 1.5, 0);
 
         // Direction
 

@@ -87,10 +87,10 @@ public class TravelPathMover {
         this.junctionDirection = data.getJunctionDirection();
 
         if (isJunction) {
-            this.chosenDirection = resolveDefaultDirection(entity.level());
+            this.chosenDirection = resolveDefaultDirection(entity.level);
             return;
         }
-        this.lastDirection = data.getEndDirection(entity.level());
+        this.lastDirection = data.getEndDirection(entity.level);
         if (lastDirection == null) {
             this.lastDirection = lastPoint().subtract(pathPoints.get(pathPoints.size() - 2)).normalize();
         }
@@ -139,11 +139,11 @@ public class TravelPathMover {
         while (!activeActionPoints.isEmpty()) {
             BlockPos actionPos = activeActionPoints.iterator().next();
             activeActionPoints.remove(actionPos);
-            Block block = entity.level().getBlockState(actionPos).getBlock();
+            Block block = entity.level.getBlockState(actionPos).getBlock();
             if (block instanceof ITubeActionPoint travelAction) {
                 travelAction.handleTravelPath(entity, this, actionPos);
             }
-            BlockEntity be = entity.level().getBlockEntity(actionPos);
+            BlockEntity be = entity.level.getBlockEntity(actionPos);
             if (be instanceof ActionTubeBlockEntity actionTubeBlockEntity && actionTubeBlockEntity.hasAnyTubeAttachment()) {
                 actionTubeBlockEntity.activateAllTubeAttachments(entity, this, actionPos);
             }
@@ -171,7 +171,7 @@ public class TravelPathMover {
 
         Pair<Vec3, Vec3> posDir = Pair.of(currentStart.lerp(currentEnd, traveled / totalDistance),
                 currentEnd.subtract(currentStart).normalize());
-        posDir = Mods.SABLE.executeIfInstalled(() -> (pd) -> SableCompat.transformToWorld(entity.level(), pd.getFirst(), pd.getSecond()), posDir);
+        posDir = Mods.SABLE.executeIfInstalled(() -> (pd) -> SableCompat.transformToWorld(entity.level, pd.getFirst(), pd.getSecond()), posDir);
 
         Vec3 newPos = posDir.getFirst();
 
@@ -207,7 +207,7 @@ public class TravelPathMover {
         float pitch = (float) Math.toDegrees(Math.atan2(-direction.y, Math.sqrt(direction.x * direction.x + direction.z * direction.z)));
         entity.setYRot(yaw);
         entity.setXRot(pitch);
-        if (entity.level().isClientSide) return;
+        if (entity.level.isClientSide) return;
         NetworkHandler.INSTANCE.send(PacketDistributor.TRACKING_ENTITY.with(() -> entity),
                 EntityTravelDirDataPacket.create(entity));
     }

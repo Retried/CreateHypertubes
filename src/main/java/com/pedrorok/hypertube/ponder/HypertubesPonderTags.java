@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 public class HypertubesPonderTags {
 
     public static final PonderTag HYPERTUBE_SYSTEMS = create("hypertube_systems")
-            .item(ModBlocks.HYPERTUBE)
+            .item(ModBlocks.HYPERTUBE.get())
             .defaultLang("Hypertube Systems", "Blocks and items used in Hypertube transportation systems.")
             .addToIndex();
 

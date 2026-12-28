@@ -31,11 +31,11 @@ public final class TubeCollision {
 
         int steps = steps(path);
         for (int i = 0; i <= steps; i++) {
-            crossed.add(BlockPos.containing(path.positionAt(distance(path, i, steps))));
+            crossed.add(new BlockPos(path.positionAt(distance(path, i, steps))));
         }
 
-        crossed.remove(BlockPos.containing(points.get(0)));
-        crossed.remove(BlockPos.containing(points.get(points.size() - 1)));
+        crossed.remove(new BlockPos(points.get(0)));
+        crossed.remove(new BlockPos(points.get(points.size() - 1)));
         return List.copyOf(crossed);
     }
 
@@ -50,8 +50,8 @@ public final class TubeCollision {
             addBlocksOverlapping(crossed, box);
         }
 
-        crossed.remove(BlockPos.containing(points.get(0)));
-        crossed.remove(BlockPos.containing(points.get(points.size() - 1)));
+        crossed.remove(new BlockPos(points.get(0)));
+        crossed.remove(new BlockPos(points.get(points.size() - 1)));
         return List.copyOf(crossed);
     }
 

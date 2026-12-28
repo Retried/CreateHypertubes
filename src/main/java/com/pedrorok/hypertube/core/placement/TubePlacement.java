@@ -75,7 +75,7 @@ public class TubePlacement {
         if (!stack.hasFoil())
             return;
 
-        Level level = player.level();
+        Level level = player.level;
         BlockHitResult bhr = (BlockHitResult) hitResult;
         BlockPos pos = bhr.getBlockPos();
         BlockState hitState = level.getBlockState(pos);
@@ -230,7 +230,7 @@ public class TubePlacement {
     public static void tickPlayerServer(@NotNull Player player) {
         if (player.tickCount % 20 != 0) return;
         ItemStack itemInHand = player.getItemInHand(InteractionHand.MAIN_HAND);
-        Level level = player.level();
+        Level level = player.level;
         if (!(itemInHand.getItem() instanceof HypertubeItem)) return;
         if (!itemInHand.hasFoil()) return;
         SimpleConnection connection = ModDataComponent.decodeSimpleConnection(itemInHand);

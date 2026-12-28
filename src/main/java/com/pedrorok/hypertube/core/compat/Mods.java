@@ -1,6 +1,6 @@
 package com.pedrorok.hypertube.core.compat;
 
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
@@ -35,11 +35,11 @@ public enum Mods {
 	}
 
 	public Block getBlock(String id) {
-		return BuiltInRegistries.BLOCK.get(rl(id));
+		return Registry.BLOCK.get(rl(id));
 	}
 
 	public Item getItem(String id) {
-		return BuiltInRegistries.ITEM.get(rl(id));
+		return Registry.ITEM.get(rl(id));
 	}
 
 	public boolean contains(ItemLike entry) {

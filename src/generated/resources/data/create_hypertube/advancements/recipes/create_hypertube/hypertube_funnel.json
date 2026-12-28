@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_hypertube:hypertube_entrance"
+        "recipe": "create_hypertube:hypertube_funnel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,8 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "create_hypertube:hypertube_entrance"
+      "create_hypertube:hypertube_funnel"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

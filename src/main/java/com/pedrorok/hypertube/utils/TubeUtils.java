@@ -37,7 +37,7 @@ public class TubeUtils {
     public static boolean checkPlayerPlacingBlock(@NotNull Player player, Level level, BlockPos pos) {
 
         ItemStack itemInHand = player.getItemInHand(InteractionHand.MAIN_HAND);
-        if (itemInHand.getItem() != ModBlocks.HYPERTUBE.asItem()) {
+        if (itemInHand.getItem() != ModBlocks.HYPERTUBE.get().asItem()) {
             return true;
         }
         if (!itemInHand.hasFoil()) {
@@ -144,7 +144,8 @@ public class TubeUtils {
             if (!simulate) {
                 int remainingItems =
                         count - Math.min(neededTubes - foundTubes, count);
-                ItemStack newItem = stackInSlot.copyWithCount(remainingItems);
+                ItemStack newItem = stackInSlot.copy();
+                newItem.setCount(remainingItems);
                 if (offhand)
                     player.setItemInHand(InteractionHand.OFF_HAND, newItem);
                 else

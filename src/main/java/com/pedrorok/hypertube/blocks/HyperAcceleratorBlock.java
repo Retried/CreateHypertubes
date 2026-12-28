@@ -119,7 +119,7 @@ public class HyperAcceleratorBlock extends ActionTubeBlock implements EntityBloc
 
     @Override
     public Item getItem() {
-        return ModBlocks.HYPER_ACCELERATOR.asItem();
+        return ModBlocks.HYPER_ACCELERATOR.get().asItem();
     }
 
     @Nullable
@@ -172,7 +172,7 @@ public class HyperAcceleratorBlock extends ActionTubeBlock implements EntityBloc
 
     @Override
     public void handleTravelPath(LivingEntity entity, TravelPathMover mover, BlockPos pos) {
-        Level level = entity.level();
+        Level level = entity.level;
         HyperAcceleratorBlockEntity tube = (HyperAcceleratorBlockEntity) level.getBlockEntity(pos);
         if (tube == null || mover == null) return;
         float speed = TubeUtils.calculateTravelSpeed(Math.abs(tube.getSpeed())) / 2;

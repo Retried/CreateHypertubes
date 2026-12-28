@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": {
       "item": "create:brass_sheet"
@@ -17,6 +16,5 @@
   "result": {
     "count": 16,
     "item": "create_hypertube:hypertube"
-  },
-  "show_notification": true
+  }
 }

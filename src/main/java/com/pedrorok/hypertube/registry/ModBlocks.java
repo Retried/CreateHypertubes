@@ -8,6 +8,8 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.Material;
+import net.minecraft.world.level.material.MaterialColor;
 
 import static com.simibubi.create.foundation.data.TagGen.axeOrPickaxe;
 
@@ -18,7 +20,7 @@ import static com.simibubi.create.foundation.data.TagGen.axeOrPickaxe;
  */
 public class ModBlocks {
 
-    public static final BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of()
+    public static final BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of(Material.METAL, MaterialColor.NONE)
             .destroyTime(1.0f)
             .explosionResistance(10.0f)
             .sound(SoundType.METAL)

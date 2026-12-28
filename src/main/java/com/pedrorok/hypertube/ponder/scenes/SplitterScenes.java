@@ -88,7 +88,7 @@ public class SplitterScenes {
         scene.idle(15);
         scene.overlay
                 .showControls(
-                        new InputWindowElement(splitterPos.getCenter().add(0, 1.1, -1), Pointing.RIGHT)
+                        new InputWindowElement(Vec3.atCenterOf(splitterPos).add(0, 1.1, -1), Pointing.RIGHT)
                                 .rightClick()
                                 .withItem(AllItems.WRENCH.asStack()), 30);
         scene.idle(10);
@@ -111,7 +111,7 @@ public class SplitterScenes {
         // FORCED CENTER MODE
         scene.overlay
                 .showControls(
-                        new InputWindowElement(splitterPos.getCenter().add(0, 1.1, -1), Pointing.RIGHT)
+                        new InputWindowElement(Vec3.atCenterOf(splitterPos).add(0, 1.1, -1), Pointing.RIGHT)
                                 .rightClick()
                                 .withItem(AllItems.WRENCH.asStack()), 30);
         scene.idle(10);
@@ -138,7 +138,7 @@ public class SplitterScenes {
         // REDSTONE
         scene.overlay
                 .showControls(
-                        new InputWindowElement(splitterPos.getCenter().add(0.5, -0.5, 0), Pointing.UP)
+                        new InputWindowElement(Vec3.atCenterOf(splitterPos).add(0.5, -0.5, 0), Pointing.UP)
                                 .rightClick()
                                 .withItem(redstoneDetectorItem.getDefaultInstance()), 40);
         scene.idle(10);

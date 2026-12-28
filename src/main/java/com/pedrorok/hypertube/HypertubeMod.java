@@ -25,8 +25,8 @@ public class HypertubeMod {
     public static final String MOD_ID = "create_hypertube";
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
 
-    public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(HypertubeMod.MOD_ID);
-    //.defaultCreativeTab((ResourceKey<CreativeModeTab>) null);
+    public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(HypertubeMod.MOD_ID)
+            .creativeModeTab(() -> ModCreativeTab.TUBE_TAB);
 
     public HypertubeMod() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -46,8 +46,6 @@ public class HypertubeMod {
         ModBlocks.register();
         ModBlockEntities.register();
         ModItems.register();
-
-        ModCreativeTab.register(modEventBus);
 
         ModParticles.register(modEventBus);
 

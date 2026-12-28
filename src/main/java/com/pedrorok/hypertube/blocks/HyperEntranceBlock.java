@@ -143,7 +143,7 @@ public class HyperEntranceBlock extends ActionTubeBlock implements EntityBlock, 
 
     @Override
     public Item getItem() {
-        return ModBlocks.HYPERTUBE_ENTRANCE.asItem();
+        return ModBlocks.HYPERTUBE_ENTRANCE.get().asItem();
     }
 
     @Nullable

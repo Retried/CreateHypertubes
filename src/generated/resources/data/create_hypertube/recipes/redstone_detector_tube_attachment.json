@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "A": {
       "item": "create:andesite_alloy"
@@ -18,6 +17,5 @@
   ],
   "result": {
     "item": "create_hypertube:redstone_detector_tube_attachment"
-  },
-  "show_notification": true
+  }
 }

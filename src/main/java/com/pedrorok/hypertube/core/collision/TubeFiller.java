@@ -106,6 +106,6 @@ public final class TubeFiller {
     private static boolean canReplace(Level level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         if (state.getBlock() instanceof TubePathBlock) return false;
-        return state.isAir() || state.canBeReplaced();
+        return state.isAir() || state.getMaterial().isReplaceable();
     }
 }

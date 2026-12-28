@@ -1,7 +1,7 @@
 package com.pedrorok.hypertube.core.travel;
 
 import com.pedrorok.hypertube.HypertubeMod;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
@@ -38,7 +38,7 @@ public class TravelConstants {
 
 
     public static final TagKey<EntityType<?>> TRAVELLER_ENTITIES =
-            TagKey.create(Registries.ENTITY_TYPE, HypertubeMod.of("traveller_entities"));
+            TagKey.create(Registry.ENTITY_TYPE_REGISTRY, HypertubeMod.of("traveller_entities"));
 
     @OnlyIn(Dist.CLIENT)
     public static class Client {

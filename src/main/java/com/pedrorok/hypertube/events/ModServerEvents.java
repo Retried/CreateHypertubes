@@ -41,7 +41,7 @@ public class ModServerEvents {
         LivingEntity living = event.getEntity();
         if (!ServerConfig.canEntityTravel(living.getType())) return;
         TravelManager.entityTick(living);
-        if (living.level().isClientSide) {
+        if (living.level.isClientSide) {
             return;
         }
         if (!(living instanceof Player player)) return;
@@ -55,7 +55,7 @@ public class ModServerEvents {
             return;
 
         event.setNewSize(EntityDimensions.fixed(0.5F, 0.5F));
-        if (entity.level().isClientSide) return;
+        if (entity.level.isClientSide) return;
         entity.setPose(Pose.CROUCHING);
     }
 
@@ -68,7 +68,7 @@ public class ModServerEvents {
             event.setCanceled(true);
             return;
         }
-        if (event.getEntity().level().isClientSide) return;
+        if (event.getEntity().level.isClientSide) return;
 
         if (!(event.getEntity() instanceof Player player)) return;
 
@@ -88,7 +88,7 @@ public class ModServerEvents {
 
     @SubscribeEvent
     public static void onEntityHurt(LivingDamageEvent event) {
-        if (event.getEntity().level().isClientSide) return;
+        if (event.getEntity().level.isClientSide) return;
         LivingEntity entity = event.getEntity();
         if (TravelManager.hasHyperTubeData(entity)) {
             event.setAmount(0);

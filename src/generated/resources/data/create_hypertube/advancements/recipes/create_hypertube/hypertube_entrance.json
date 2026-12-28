@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_hypertube_entrance": {
+    "has_brass_sheet": {
       "conditions": {
         "items": [
           {
             "items": [
-              "create_hypertube:hypertube_entrance"
+              "create:brass_sheet"
             ]
           }
         ]
@@ -15,21 +15,20 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_hypertube:redstone_detector_tube_attachment"
+        "recipe": "create_hypertube:hypertube_entrance"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
-      "has_hypertube_entrance",
+      "has_brass_sheet",
       "has_the_recipe"
     ]
   ],
   "rewards": {
     "recipes": [
-      "create_hypertube:redstone_detector_tube_attachment"
+      "create_hypertube:hypertube_entrance"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

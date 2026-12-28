@@ -2,16 +2,15 @@ package com.pedrorok.hypertube.utils;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
-import com.mojang.math.Axis;
+import com.mojang.math.Vector3f;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
 import com.simibubi.create.foundation.ponder.ui.PonderUI;
 import com.simibubi.create.foundation.render.SuperByteBuffer;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.core.Direction;
-import org.joml.Matrix4f;
+import com.mojang.math.Matrix4f;
 import net.minecraft.util.Mth;
-import org.joml.Quaternionf;
 
 /**
  * @author Rok, Pedro Lucas nmm. Created on 19/11/2025
@@ -44,12 +43,12 @@ public class RenderUtils {
 
         if (!isTubeVertical) {
             if ((attachmentDirection == Direction.UP || attachmentDirection == Direction.DOWN) && tubeFacing != Direction.NORTH && tubeFacing != Direction.SOUTH) return;
-            model.rotateCentered(Axis.XP.rotationDegrees(90));
+            model.rotateCentered(Vector3f.XP.rotationDegrees(90));
         }
     }
 
     public static void directionArrow(PoseStack ms, float centerX, float centerY, float alpha, int color, float snappedAngle) {
-        //RenderSystem.enableTexture();
+        RenderSystem.enableTexture();
         AllGuiTextures.PLACEMENT_INDICATOR_SHEET.bind();
         RenderSystem.enableDepthTest();
         RenderSystem.enableBlend();

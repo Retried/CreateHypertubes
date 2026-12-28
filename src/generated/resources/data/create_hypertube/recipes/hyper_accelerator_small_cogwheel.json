@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "C": {
       "item": "create:cogwheel"
@@ -19,6 +18,5 @@
   ],
   "result": {
     "item": "create_hypertube:hypertube_accelerator"
-  },
-  "show_notification": true
+  }
 }

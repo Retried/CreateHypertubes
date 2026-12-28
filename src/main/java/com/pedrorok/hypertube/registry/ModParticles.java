@@ -3,7 +3,7 @@ package com.pedrorok.hypertube.registry;
 import com.pedrorok.hypertube.HypertubeMod;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.core.registries.Registries;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
@@ -14,7 +14,7 @@ import net.minecraftforge.registries.RegistryObject;
  */
 public class ModParticles {
     public static final DeferredRegister<ParticleType<?>> PARTICLES =
-            DeferredRegister.create(Registries.PARTICLE_TYPE, HypertubeMod.MOD_ID);
+            DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, HypertubeMod.MOD_ID);
 
     public static final RegistryObject<SimpleParticleType> SUCTION_PARTICLE =
             PARTICLES.register("suction_particle", () ->

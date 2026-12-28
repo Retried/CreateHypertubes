@@ -78,7 +78,7 @@ public class AcceleratorScenes {
         scene.idle(10);
         scene.overlay
                 .showControls(
-                        new InputWindowElement(entrancePos.getCenter().add(0, 1, 0), Pointing.DOWN)
+                        new InputWindowElement(Vec3.atCenterOf(entrancePos).add(0, 1, 0), Pointing.DOWN)
                                 .rightClick()
                                 .withItem(AllItems.WRENCH.asStack()), 40)
 

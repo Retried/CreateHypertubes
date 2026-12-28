@@ -94,7 +94,7 @@ public class HypertubeItem extends BlockItem {
                 level.playSound(null, pos, soundtype.getPlaceSound(), SoundSource.BLOCKS,
                         (soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);
             } else {
-                level.playSound(player, pos, SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS,
+                level.playSound(player, pos, SoundEvents.NOTE_BLOCK_BASS, SoundSource.BLOCKS,
                         1, 0.5f);
             }
         }

@@ -17,8 +17,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Matrix4f;
-import org.joml.Vector3f;
+import com.mojang.math.Matrix4f;
+import com.pedrorok.hypertube.utils.Vector3f;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -163,7 +163,7 @@ public class BezierTextureRenderer {
         int[] ringLights = new int[tubeGeometry.size()];
         for (int i = 0; i < tubeGeometry.size(); i++) {
             Vec3 center = tubeGeometry.get(i).center();
-            BlockPos lightPos = BlockPos.containing(
+            BlockPos lightPos = new BlockPos(
                     blockPosInitial.getX() + center.x,
                     blockPosInitial.getY() + center.y,
                     blockPosInitial.getZ() + center.z);

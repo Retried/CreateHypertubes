@@ -1,7 +1,7 @@
 package com.pedrorok.hypertube.core.travel;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import com.mojang.math.Vector3f;
 import com.pedrorok.hypertube.core.travel.client.ClientTravelPathMover;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
@@ -25,9 +25,9 @@ public record TravellerEntity(BiConsumer<LivingEntity, PoseStack> renderEntityOn
 
             poseStack.pushPose();
             poseStack.translate(0, 0.2, 0);
-            poseStack.mulPose(Axis.YP.rotationDegrees(-yaw));
-            poseStack.mulPose(Axis.XP.rotationDegrees(pitch + 90));
-            poseStack.mulPose(Axis.YP.rotationDegrees(yaw));
+            poseStack.mulPose(Vector3f.YP.rotationDegrees(-yaw));
+            poseStack.mulPose(Vector3f.XP.rotationDegrees(pitch + 90));
+            poseStack.mulPose(Vector3f.YP.rotationDegrees(yaw));
             poseStack.translate(0, translateY, 0);
             poseStack.scale(0.8f, 0.8f, 0.8f);
         };
@@ -39,10 +39,10 @@ public record TravellerEntity(BiConsumer<LivingEntity, PoseStack> renderEntityOn
             entity.setPose(Pose.SWIMMING);
             poseStack.pushPose();
             poseStack.translate(0, 0.1, 0);
-            poseStack.mulPose(Axis.YP.rotationDegrees(-entity.getYRot() + 90));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(entity.getXRot()));
-            poseStack.mulPose(Axis.XP.rotationDegrees(-90));
-            poseStack.mulPose(Axis.YP.rotationDegrees(entity.getYRot() - 90));
+            poseStack.mulPose(Vector3f.YP.rotationDegrees(-entity.getYRot() + 90));
+            poseStack.mulPose(Vector3f.ZP.rotationDegrees(entity.getXRot()));
+            poseStack.mulPose(Vector3f.XP.rotationDegrees(-90));
+            poseStack.mulPose(Vector3f.YP.rotationDegrees(entity.getYRot() - 90));
             poseStack.translate(0, -0.1, 0);
             poseStack.scale(size, size, size);
         };
@@ -54,9 +54,9 @@ public record TravellerEntity(BiConsumer<LivingEntity, PoseStack> renderEntityOn
             float size = Math.min(maxSize, entity.getBbWidth());
             poseStack.pushPose();
             poseStack.translate(0, 0.1, 0);
-            poseStack.mulPose(Axis.YP.rotationDegrees(-entity.getYRot()));
-            poseStack.mulPose(Axis.XP.rotationDegrees(entity.getXRot()));
-            poseStack.mulPose(Axis.YP.rotationDegrees(entity.getYRot()));
+            poseStack.mulPose(Vector3f.YP.rotationDegrees(-entity.getYRot()));
+            poseStack.mulPose(Vector3f.XP.rotationDegrees(entity.getXRot()));
+            poseStack.mulPose(Vector3f.YP.rotationDegrees(entity.getYRot()));
             poseStack.translate(0, -0.1, 0);
             poseStack.scale(size, size, size);
         };

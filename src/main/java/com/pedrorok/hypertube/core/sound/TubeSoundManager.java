@@ -144,11 +144,11 @@ public class TubeSoundManager {
     }
 
     public static void playTubeSuctionSound(LivingEntity entity, Vec3 pos, float baseVolume, float basePitch) {
-        RandomSource random = entity.level().random;
+        RandomSource random = entity.level.random;
         float pitch = basePitch + random.nextFloat() * 0.4F;
         int seed = random.nextInt(1000);
-        for (Player oPlayer : entity.level().players()) {
-            ((ServerPlayer) oPlayer).connection.send(new ClientboundSoundPacket(ModSounds.HYPERTUBE_SUCTION.getHolder().orElseThrow(),
+        for (Player oPlayer : entity.level.players()) {
+            ((ServerPlayer) oPlayer).connection.send(new ClientboundSoundPacket(ModSounds.HYPERTUBE_SUCTION.get(),
                     SoundSource.BLOCKS, pos.x, pos.y, pos.z, baseVolume, pitch, seed));
         }
     }

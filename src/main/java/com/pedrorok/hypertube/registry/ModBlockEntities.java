@@ -12,7 +12,6 @@ import com.pedrorok.hypertube.client.renderer.HypertubeBlockEntityRenderer;
 import com.pedrorok.hypertube.client.renderer.JunctionEntityRenderer;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;

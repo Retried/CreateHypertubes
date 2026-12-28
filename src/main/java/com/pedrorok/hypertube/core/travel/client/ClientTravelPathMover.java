@@ -44,7 +44,7 @@ public class ClientTravelPathMover {
         boolean isPlayer = mc.player.getId() == packet.entityId();
         Entity entity = mc.level.getEntity(packet.entityId());
 
-        Mods.SABLE.executeIfInstalled(() -> () -> SableCompat.stickToSubLevel(entity, packet.actionPoints().iterator().next().getCenter()));
+        Mods.SABLE.executeIfInstalled(() -> () -> SableCompat.stickToSubLevel(entity, Vec3.atCenterOf(packet.actionPoints().iterator().next())));
         boolean junctionEnd = packet.isJunctionEnd();
         PathData pathData = new PathData(entity,
                 packet.pathPoints(),
@@ -301,7 +301,7 @@ public class ClientTravelPathMover {
         public void handleActionPoint(LivingEntity entity) {
             BlockPos actionPos = entity.getOnPos();
             if (!actionPoints.remove(actionPos)) return;
-            Block block = entity.level().getBlockState(actionPos).getBlock();
+            Block block = entity.level.getBlockState(actionPos).getBlock();
             if (block instanceof ITubeActionPoint travelAction) {
                 NetworkHandler.INSTANCE.sendToServer(new ActionPointReachPacket(entity.getUUID(), actionPos));
             }
@@ -336,7 +336,7 @@ public class ClientTravelPathMover {
         }
 
         public BlockPos getLastBlockPos() {
-            return BlockPos.containing(points.get(points.size() - 1));
+            return new BlockPos(points.get(points.size() - 1));
         }
     }
 }

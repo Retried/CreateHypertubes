@@ -11,7 +11,6 @@ import com.pedrorok.hypertube.core.connection.interfaces.IConnection;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.level.block.entity.BlockEntityType;

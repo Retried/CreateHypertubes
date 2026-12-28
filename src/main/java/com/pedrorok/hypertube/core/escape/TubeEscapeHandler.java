@@ -9,7 +9,7 @@ import com.simibubi.create.foundation.utility.animation.LerpedFloat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import com.pedrorok.hypertube.network.NetworkHandler;
@@ -61,7 +61,7 @@ public class TubeEscapeHandler {
         }
     }
 
-    public static void onRenderGuiOverlay(GuiGraphics guiGraphics, float partialTick) {
+    public static void onRenderGuiOverlay(PoseStack poseStack, float partialTick) {
 
         float partialTicks = partialTick;
         float progress = holdKeyProgress.getValue(partialTicks);
@@ -82,7 +82,7 @@ public class TubeEscapeHandler {
         int x = (screenWidth - textWidth) / 2;
         int y = screenHeight - 59;
 
-        guiGraphics.drawString(font, bar, x, y, 0xFFFFFFFF, true);
+        font.drawShadow(poseStack, bar, x, y, 0xFFFFFFFF);
     }
 
     private static Component makeProgressBar(float progress) {

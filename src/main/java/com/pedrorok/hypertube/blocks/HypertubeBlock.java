@@ -148,7 +148,7 @@ public class HypertubeBlock extends TubeBlock implements EntityBlock {
 
     @Override
     public Item getItem() {
-        return ModBlocks.HYPERTUBE.asItem();
+        return ModBlocks.HYPERTUBE.get().asItem();
     }
 
     @Override
@@ -290,7 +290,7 @@ public class HypertubeBlock extends TubeBlock implements EntityBlock {
         }
 
         if (!TubeUtils.checkPlayerPlacingBlockValidation(player, bezierConnection, level)) {
-            level.playSound(placer, pos, SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS,
+            level.playSound(player, pos, SoundEvents.NOTE_BLOCK_BASS, SoundSource.BLOCKS,
                     1, 0.5f);
             return;
         }

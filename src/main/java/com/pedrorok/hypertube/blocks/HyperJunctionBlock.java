@@ -119,7 +119,7 @@ public class HyperJunctionBlock extends ActionTubeBlock implements EntityBlock {
 
     @Override
     public Item getItem() {
-        return ModBlocks.HYPER_JUNCTION.asItem();
+        return ModBlocks.HYPER_JUNCTION.get().asItem();
     }
 
     @Nullable
