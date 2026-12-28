@@ -11,6 +11,9 @@
 > 
 > This mod is currently in active development. Features may change, and bugs are expected. [Please report any issues](https://github.com/PedroRok/CreateHypertubes/issues)!
 
+> [!NOTE]
+> This branch is a port to Minecraft 1.19.2 for Forge 43 and Create 0.5.1. Download it from the [releases of this fork](https://github.com/Retried/CreateHypertubes/releases), and report problems with it here, not to the original author.
+
 ### Welcome to Create: Hypertubes!
 
 Ever wanted to build a transportation network in Minecraft similar to ones in _Satisfactory_? Create: Hypertubes is an addon for the Create mod, inspired by _Satisfactory Hypertubes_, allowing you to construct intricate and seamless tube systems for moving players and entities with ease. Hypertubes offer a new way to travel in your Minecraft world.
